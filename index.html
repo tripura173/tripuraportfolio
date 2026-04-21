@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tripura | Futuristic Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated Gradient Background */
+.bg-anim {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #00f5ff, #8a2be2, #ff00ff, #00ff9f);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    z-index: -2;
+    opacity: 0.25;
+}
+@keyframes gradientMove {
+    0% {background-position: 0%}
+    50% {background-position: 100%}
+    100% {background-position: 0%}
+}
+
+/* Particles */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+}
+
+/* Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.typing {
+    color: cyan;
+    border-right: 2px solid cyan;
+    padding-right: 5px;
+}
+
+/* Glass Card */
+.glass {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.glass:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+/* Section */
+.section {
+    padding: 80px 0;
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s;
+}
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-anim"></div>
+<canvas id="particles"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Tripura</a>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div>
+<h1>Hi, I'm Tripura</h1>
+<h3><span class="typing"></span></h3>
+
+<a href="#projects" class="btn btn-outline-info mt-3 m-1">Explore</a>
+<a href="https://github.com/tripura173" target="_blank" class="btn btn-outline-light mt-3 m-1">GitHub</a>
+
+</div>
+</section>
+
+<!-- About -->
+<section class="section fade-in">
+<div class="container">
+<div class="glass text-center">
+<h2>About Me</h2>
+<p>
+Computer Science student passionate about building modern web applications,
+problem solving, and scalable systems.
+</p>
+</div>
+</div>
+</section>
+
+<!-- Skills -->
+<section class="section fade-in">
+<div class="container">
+<h2 class="text-center mb-4">Skills</h2>
+<div class="row text-center">
+<div class="col-md-3"><div class="glass">Python<br>Java<br>C</div></div>
+<div class="col-md-3"><div class="glass">HTML<br>CSS<br>JavaScript</div></div>
+<div class="col-md-3"><div class="glass">SQL<br>DBMS</div></div>
+<div class="col-md-3"><div class="glass">Git<br>Linux<br>VS Code</div></div>
+</div>
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section fade-in">
+<div class="container">
+<h2 class="text-center mb-4">Projects</h2>
+<div class="row">
+
+<div class="col-md-6 mb-4">
+<div class="glass">
+<h5>Bank Account Management System</h5>
+<p>Java OOP based banking app with transaction handling and account management.</p>
+</div>
+</div>
+
+<div class="col-md-6 mb-4">
+<div class="glass">
+<h5>Student Registration Portal</h5>
+<p>Responsive web app with real-time validation and improved UI/UX.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section class="section fade-in">
+<div class="container text-center">
+<div class="glass">
+<h2>Contact</h2>
+
+<p>📧 tripuramamillapalli@gmail.com</p>
+<p>📞 +91-8341433998</p>
+
+<a href="https://www.linkedin.com/in/tripura-m/" target="_blank" class="btn btn-outline-light m-2">
+LinkedIn
+</a>
+
+<a href="https://github.com/tripura173" target="_blank" class="btn btn-outline-info m-2">
+GitHub
+</a>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Tripura Mamillapalli</p>
+</footer>
+
+<script>
+// Typing Effect
+const text = ["Full Stack Developer", "Problem Solver", "Tech Enthusiast"];
+let i=0, j=0, current="", isDeleting=false;
+const typing = document.querySelector(".typing");
+
+function type() {
+    if(i < text.length){
+        if(!isDeleting && j <= text[i].length){
+            current = text[i].substring(0,j++);
+        } else if(isDeleting && j >= 0){
+            current = text[i].substring(0,j--);
+        }
+
+        typing.innerHTML = current;
+
+        if(j == text[i].length) isDeleting = true;
+        if(j == 0 && isDeleting){
+            isDeleting = false;
+            i++;
+        }
+    } else {
+        i = 0;
+    }
+    setTimeout(type, 120);
+}
+type();
+
+// Scroll Animation
+const faders = document.querySelectorAll(".fade-in");
+window.addEventListener("scroll", () => {
+    faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+            el.classList.add("show");
+        }
+    });
+});
+
+// Particles
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2,
+        dx: (Math.random()-0.5),
+        dy: (Math.random()-0.5)
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
